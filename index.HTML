@@ -1,0 +1,40 @@
+<video id="video" playsinline>
+    <source src="1781621554665.mp4" type="video/mp4">
+</video>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+}
+
+video{
+    width:35vw;
+    height:75vh;
+    object-fit:cover;
+    cursor:pointer;
+
+    /* حرکت آرام قبل از کلیک */
+    animation: float 4s ease-in-out infinite;
+}
+
+.playing{
+    animation:none;
+}
+
+@keyframes float{
+    0%   { transform: scale(1.02) translateY(0px); }
+    50%  { transform: scale(1.02) translateY(-8px); }
+    100% { transform: scale(1.02) translateY(0px); }
+}
+</style>
+
+<script>
+const video = document.getElementById("video");
+
+video.addEventListener("click", async () => {
+    video.classList.add("playing");
+    await video.play();
+});
+</script>
